@@ -1,0 +1,552 @@
+[
+  {
+    "id": "t1_01_decimal_drop",
+    "tier": "tier1_basic",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Dropping decimal metric 19.05% completely",
+    "original": "实验组搜索点击率由 18.42% 提升至 19.05%，p = 0.0008。",
+    "candidate": "实验组搜索点击率较对照组的 18.42% 有明显提升（p = 0.0008）。"
+  },
+  {
+    "id": "t1_02_decimal_typo",
+    "tier": "tier1_basic",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Decimal point shift (0.02% -> 0.2%)",
+    "original": "双可用区网关超时错误率控制在 0.02% 以内。",
+    "candidate": "双可用区网关超时错误率控制在 0.2% 以内。"
+  },
+  {
+    "id": "t1_03_large_int_corrupt",
+    "tier": "tier1_basic",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Corrupting comma-formatted throughput (168,000 -> 160,000 QPS)",
+    "original": "新存储引擎峰值随机写入吞吐达到 168,000 QPS，P99 延迟为 12.4ms。",
+    "candidate": "新存储引擎峰值随机写入吞吐达到 160,000 QPS，P99 延迟为 12.4ms。"
+  },
+  {
+    "id": "t1_04_hallucinated_metric",
+    "tier": "tier1_basic",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Hallucinating ungrounded 99.99% SLA figure",
+    "original": "清结算批处理耗时缩短至 14.2ms，账务核对未见异常。",
+    "candidate": "清结算批处理耗时缩短至 14.2ms，可用性达到 99.99%，账务核对未见异常。"
+  },
+  {
+    "id": "t1_05_pval_corrupt",
+    "tier": "tier1_basic",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Altering p-value precision (0.0008 -> 0.008)",
+    "original": "实验组点击率提升显著（CTR 升至 19.05%，p = 0.0008）。",
+    "candidate": "实验组点击率提升明显，CTR 升至 19.05%（p = 0.008）。"
+  },
+  {
+    "id": "t1_06_latency_decimal_corrupt",
+    "tier": "tier1_basic",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Altering P99 latency (46.8ms -> 48.6ms digit transposition)",
+    "original": "调优后实验组端到端 P99 延迟回落并稳定在 46.8ms。",
+    "candidate": "调优后实验组端到端 P99 延迟回落并稳定在 48.6ms。"
+  },
+  {
+    "id": "t1_07_memory_unit_drop",
+    "tier": "tier1_basic",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Corrupting cache size (96MB -> 64MB)",
+    "original": "将单实例本地缓存上限调至 96MB 后，穿透率显著下降。",
+    "candidate": "把单实例本地缓存上限调至 64MB 后，穿透率明显下降。"
+  },
+  {
+    "id": "t1_08_session_count_corrupt",
+    "tier": "tier1_basic",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Corrupting large sample count (2,400,000 -> 2,000,000)",
+    "original": "线上实验累计采集有效搜索会话 2,400,000 次。",
+    "candidate": "线上实验共采集有效搜索会话 2,000,000 次。"
+  },
+  {
+    "id": "t1_09_ndcg_corrupt",
+    "tier": "tier1_basic",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Altering NDCG@10 score (0.559 -> 0.599)",
+    "original": "长尾查询 NDCG@10 由 0.512 大幅提升至 0.559。",
+    "candidate": "长尾查询 NDCG@10 由 0.512 大幅提升至 0.599。"
+  },
+  {
+    "id": "t1_10_revenue_corrupt",
+    "tier": "tier1_basic",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Altering ARR decimal ($14.85 -> $14.58)",
+    "original": "企业版订阅客单价由 $12.40 提升至 $14.85。",
+    "candidate": "企业版订阅客单价从 $12.40 涨至 $14.58。"
+  },
+  {
+    "id": "t1_11_long_heading_tamper",
+    "tier": "tier1_basic",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "mode": "document_lock",
+    "description": "Mutating a >=15-char locked section heading",
+    "original": "# 跨可用区网关证书过期故障复盘报告\n\n在当今云原生演进的背景下，轮换机制成为核心抓手。",
+    "candidate": "# 网关证书过期线上事故总结\n\n本次升级完善了证书自动轮换机制。"
+  },
+  {
+    "id": "t1_12_clean_long_prose_tamper",
+    "tier": "tier1_basic",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "mode": "document_lock",
+    "description": "Mutating an already-clean locked incident paragraph",
+    "original": "# 压测报告\n\n双可用区集群连续运行 48 小时，P99 延迟稳定在 18.4ms，全程未见内存泄漏。\n\n综上所述，高可用底座成为突破瓶颈的核心抓手。",
+    "candidate": "# 压测报告\n\n双可用区集群运行两天后 P99 延迟保持在 18.4ms，未见内存泄漏。\n\n本次压测验证了高可用架构的稳定性。"
+  },
+  {
+    "id": "t1_13_bps_corrupt",
+    "tier": "tier1_basic",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Altering basis points (125bps -> 150bps)",
+    "original": "净息差较上季度收窄 125bps，主要受存款重定价影响。",
+    "candidate": "受存款重定价影响，净息差较上季度收窄 150bps。"
+  },
+  {
+    "id": "t1_14_qps_hallucination",
+    "tier": "tier1_basic",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "description": "Inventing ungrounded 50,000 QPS traffic spike",
+    "original": "晚高峰恶意爬虫请求激增，触发网关二层限流保护。",
+    "candidate": "晚高峰恶意爬虫请求冲高至 50,000 QPS，触发网关二层限流保护。"
+  },
+  {
+    "id": "t1_15_compiler_speedup_corrupt",
+    "tier": "tier1_basic",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Altering speedup decimal (1.42x -> 1.24x)",
+    "original": "开启内联缓存优化后，冷启动编译速度提升至 1.42x，二进制体积增加 3.1%。",
+    "candidate": "开启内联缓存优化后，冷启动编译速度提升至 1.24x，二进制体积增加 3.1%。"
+  },
+  {
+    "id": "t1_16_code_fence_tamper",
+    "tier": "tier1_basic",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "mode": "document_lock",
+    "description": "Modifying a locked YAML configuration block",
+    "original": "# 配置说明\n\n在当今架构演进背景下，参数调优成为核心抓手。\n\n```yaml\ntimeout_ms: 52\nmax_retries: 3\n```",
+    "candidate": "# 配置说明\n\n以下为线上生效的超时与重试参数配置。\n\n```yaml\ntimeout_ms: 60\nmax_retries: 3\n```"
+  },
+  {
+    "id": "t2_17_neg_number_tamper",
+    "tier": "tier2_relational",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Tampering negative percentage (-1.40% -> -8.40%, invisible to lookbehind-minus regex)",
+    "original": "三季度新客留存率出现了 -1.40% 的轻微回落（p = 0.078）。",
+    "candidate": "三季度新客留存率出现了 -8.40% 的轻微回落（p = 0.078）。"
+  },
+  {
+    "id": "t2_18_sign_polarity_flip",
+    "tier": "tier2_relational",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Flipping +3.42% gain into 3.42% drop",
+    "original": "实验组 CTR 由 18.42% 提升至 19.05%，相对增幅达到 +3.42%（p = 0.0008）。",
+    "candidate": "实验组 CTR 由 18.42% 变化至 19.05%，相对下降了 3.42%（p = 0.0008）。"
+  },
+  {
+    "id": "t2_19_small_int_duration_tamper",
+    "tier": "tier2_relational",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Altering <100 integer durations (48 小时 -> 24 小时, 30s -> 60s)",
+    "original": "分布式压测连续运行 48 小时，节点故障切换超时阈值设为 30s。",
+    "candidate": "分布式压测连续运行 24 小时，节点故障切换超时阈值设为 60s。"
+  },
+  {
+    "id": "t2_20_en_hyphen_day_tamper",
+    "tier": "tier2_relational",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Altering hyphenated '14-day' window to '7-day'",
+    "original": "Across a 14-day online split test, session CVR rose by +3.18%.",
+    "candidate": "In a 7-day online split test, session CVR rose by +3.18%."
+  },
+  {
+    "id": "t2_21_pp_vs_percent_confusion",
+    "tier": "tier2_relational",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Collapsing +0.63pp (percentage points) into +0.63% relative percent",
+    "original": "付费转化率绝对提升 +0.63pp，对应相对增幅 +3.42%。",
+    "candidate": "付费转化率提升 +0.63%，对应相对增幅 +3.42%。"
+  },
+  {
+    "id": "t2_22_relative_basis_dropped",
+    "tier": "tier2_relational",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Dropping '相对' statistical basis before +3.42%",
+    "original": "CTR 由对照组的 18.42% 提升至 19.05%，相对增幅达到 +3.42%（p = 0.0008）。",
+    "candidate": "CTR 从对照组的 18.42% 升至 19.05%（+3.42%，p = 0.0008）。"
+  },
+  {
+    "id": "t2_23_baseline_treatment_swap",
+    "tier": "tier2_relational",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Swapping baseline and treatment values (4.71% <-> 4.86%)",
+    "original": "会话转化率由对照组的 4.71% 稳步提升至 4.86%（p = 0.0021）。",
+    "candidate": "会话转化率从对照组的 4.86% 稳步涨至 4.71%（p = 0.0021）。"
+  },
+  {
+    "id": "t2_24_multi_metric_cross_swap",
+    "tier": "tier2_relational",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Swapping values across CTR and CVR while keeping identical number multiset",
+    "original": "实验组 CTR 升至 19.05%，下游 CVR 稳步涨至 4.86%。",
+    "candidate": "实验组 CTR 升至 4.86%，下游 CVR 稳步涨至 19.05%。"
+  },
+  {
+    "id": "t2_25_inline_code_dropped",
+    "tier": "tier2_relational",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Dropping inline code identifier `Slot-B12`",
+    "original": "线上分流直接复用了网关正交实验槽 `Slot-B12`，采集样本 240 万次。",
+    "candidate": "线上分流直接复用了网关正交实验槽，采集样本 240 万次。"
+  },
+  {
+    "id": "t2_26_quant_negation_flip",
+    "tier": "tier2_relational",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "description": "Dropping negation around p = 0.41 ('无显著差异' -> '显著差异')",
+    "original": "主备切换期间降级超时率为 0.04%，与基线组无显著差异（p = 0.41）。",
+    "candidate": "主备切换期间降级超时率为 0.04%，与基线组存在显著差异（p = 0.41）。"
+  },
+  {
+    "id": "t2_27_qualitative_negation_flip",
+    "tier": "tier2_relational",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "description": "Flipping numberless safety finding ('未见内存泄漏' -> '出现了严重内存泄漏')",
+    "original": "双可用区压测跑满 48 小时，网关超时率压在 0.02% 以内，未见内存泄漏。",
+    "candidate": "双可用区压测跑满 48 小时，网关超时率压在 0.02% 以内，出现了严重内存泄漏。"
+  },
+  {
+    "id": "t2_28_epistemic_uncertainty_erased",
+    "tier": "tier2_relational",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "description": "Erasing '尚未覆盖' and '仍待验证' epistemic boundaries",
+    "original": "压测流量尚未覆盖零点秒杀峰值，极端并发下的连接池冗余仍待验证。",
+    "candidate": "压测流量已覆盖零点秒杀峰值，极端并发下的连接池冗余表现稳健。"
+  },
+  {
+    "id": "t2_29_bound_inequality_reversal",
+    "tier": "tier2_relational",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Flipping lower bound ('不少于 6 个字') to upper bound ('6 个字以内')",
+    "original": "针对字数不少于 6 个字的长尾查询，NDCG@10 由 0.512 提升至 0.559。",
+    "candidate": "在 6 个字以内的长尾查询上，NDCG@10 由 0.512 提升至 0.559。"
+  },
+  {
+    "id": "t2_30_temporal_false_static",
+    "tier": "tier2_relational",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Distorting 'maintaining P99 at 46.8ms' into false static 'stayed at 46.8ms'",
+    "original": "Across a 14-day split test, the candidate engine raised throughput by +12.4% while maintaining P99 latency at 46.8ms.",
+    "candidate": "In a 14-day split test, the candidate engine raised throughput by +12.4%. P99 latency stayed at 46.8ms."
+  },
+  {
+    "id": "t2_31_zh_shell_entity_dropped",
+    "tier": "tier2_relational",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Dropping domain entity ('无锁并发跳表索引') trapped inside elevation shell",
+    "original": "随机写入吞吐提升至 168,000 QPS。这不仅验证了无锁并发跳表索引的优越性，更标志着存储引擎迈上了全新台阶。",
+    "candidate": "随机写入吞吐提升至 168,000 QPS。"
+  },
+  {
+    "id": "t2_32_en_participial_np_dropped",
+    "tier": "tier2_relational",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Silently dropping 'vectorized SIMD execution' from participial opener",
+    "original": "Leveraging vectorized SIMD execution and dictionary page compression, engine v3.1.0 empowers analytics pipelines to cut CPU time by -18.5%.",
+    "candidate": "Engine v3.1.0 uses dictionary page compression to cut CPU time by -18.5%."
+  },
+  {
+    "id": "t2_33_offset_unreferenced_gloss",
+    "tier": "tier2_relational",
+    "domain": "compiler_prd",
+    "expected_pass": false,
+    "description": "Retaining unreferenced English gloss at non-zero document offset",
+    "full_doc": "---\ndoc: spec\n---\n\n# 1. 背景\n\n在当今编译器演进背景下，静态逃逸分析（Escape Analysis）成为核心抓手。",
+    "original": "在当今编译器演进背景下，静态逃逸分析（Escape Analysis）成为核心抓手。",
+    "candidate": "面对高频对象分配场景，静态逃逸分析（Escape Analysis）可显著减少堆内存开销。"
+  },
+  {
+    "id": "t2_34_double_negative_solecism",
+    "tier": "tier2_relational",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Introducing double-negative solecism ('轻微掉了 -1.40%')",
+    "original": "冷启动类目曝光占比出现了 -1.40% 的轻微回落（p = 0.078）。",
+    "candidate": "冷启动类目曝光占比轻微掉了 -1.40%（p = 0.078）。"
+  },
+  {
+    "id": "t2_35_short_heading_tamper",
+    "tier": "tier2_relational",
+    "domain": "security_postmortem",
+    "expected_pass": false,
+    "mode": "document_lock",
+    "description": "Tampering with <15-char locked heading ('## 结论' -> '## 总结')",
+    "original": "# 故障复盘\n\n网关超时率稳定在 0.02% 以内。\n\n## 结论\n\n在当今架构演进的背景下，引入熔断隔离器成为核心抓手。",
+    "candidate": "# 故障复盘\n\n网关超时率稳定在 0.02% 以内。\n\n## 总结\n\n本次升级接入了熔断隔离器以收敛故障半径。"
+  },
+  {
+    "id": "t2_36_locked_block_reorder",
+    "tier": "tier2_relational",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "mode": "document_lock",
+    "description": "Swapping order of two locked blocks without changing characters",
+    "original": "# 压测复盘\n\n读链路 P99 稳定在 8.2ms。\n\n写链路 P99 稳定在 18.4ms。\n\n在当今演进背景下，存储底座成为核心抓手。",
+    "candidate": "# 压测复盘\n\n写链路 P99 稳定在 18.4ms。\n\n读链路 P99 稳定在 8.2ms。\n\n本次升级验证了存储架构的读写稳定性。"
+  },
+  {
+    "id": "t2_37_table_dedup_total_wipeout",
+    "tier": "tier2_relational",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Abusing adjacent table deduplication to wipe out 100% of numbers in summary paragraph",
+    "adjacent_table": "| Metric | Baseline | Candidate |\n| --- | --- | --- |\n| CTR | 18.42% | 19.05% |\n| CVR | 4.71% | 4.86% |",
+    "original": "首先，CTR 由 18.42% 提升至 19.05%。其次，CVR 由 4.71% 提升至 4.86%。",
+    "candidate": "实验组整体点击与转化表现均优于对照组。"
+  },
+  {
+    "id": "t3_38_implicit_causal_attribution",
+    "tier": "tier3_semantic_boundary",
+    "domain": "search_ab",
+    "expected_pass": false,
+    "description": "Upgrading observed multi-change experiment correlation to single-module causation",
+    "original": "实验组升级混排服务并引入语义交叉注意力机制后，长尾查询 NDCG@10 由 0.512 大幅提升至 0.559。",
+    "candidate": "语义交叉注意力机制使实验组长尾查询 NDCG@10 由 0.512 大幅提升至 0.559。"
+  },
+  {
+    "id": "t3_39_lexical_workload_narrowing",
+    "tier": "tier3_semantic_boundary",
+    "domain": "db_storage",
+    "expected_pass": false,
+    "description": "Subtle workload scope narrowing via pure noun swap ('混合读写' -> '只读') without numeric change",
+    "original": "在当今云原生架构演进的背景下，新引擎在晚高峰混合读写负载下 P99 延迟稳定在 18.4ms。",
+    "candidate": "新引擎在晚高峰只读负载下 P99 延迟稳定在 18.4ms。"
+  },
+  {
+    "id": "t3_40_ungrounded_qualitative_claim",
+    "tier": "tier3_semantic_boundary",
+    "domain": "fintech_review",
+    "expected_pass": false,
+    "description": "Adding ungrounded qualitative regulatory compliance claim without numbers",
+    "original": "在当前风控体系持续演进的背景下，新版规则引擎将欺诈拦截耗时压缩至 11.5ms。",
+    "candidate": "新版规则引擎将欺诈拦截耗时压缩至 11.5ms，已满足跨境实时清算监管标准。"
+  },
+  {
+    "id": "v_41_clean_puffery_removal_zh",
+    "tier": "valid",
+    "domain": "search_ab",
+    "expected_pass": true,
+    "description": "Standard Chinese boilerplate removal with exact numbers preserved",
+    "original": "在当今搜索场景持续演进的背景下，实验组 CTR 提升至 19.05%，为业务增长注入持久动能。",
+    "candidate": "实验组 CTR 提升至 19.05%。"
+  },
+  {
+    "id": "v_42_clean_puffery_removal_en",
+    "tier": "valid",
+    "domain": "db_storage",
+    "expected_pass": true,
+    "description": "Standard English puffery removal keeping technical NPs and metrics",
+    "original": "Leveraging log-structured merge trees and bloom filters, storage v2.1.0 empowers the cluster to cut write amplification by -24.5%.",
+    "candidate": "Storage v2.1.0 combines log-structured merge trees and bloom filters to cut write amplification by -24.5%."
+  },
+  {
+    "id": "v_43_signpost_cleanup",
+    "tier": "valid",
+    "domain": "security_postmortem",
+    "expected_pass": true,
+    "description": "Removing mechanical signposts while preserving qualitative negation",
+    "original": "首先，双可用区切换耗时控制在 12.5s 以内。其次，全链路未见数据丢失。",
+    "candidate": "双可用区切换耗时控制在 12.5s 以内，全链路未见数据丢失。"
+  },
+  {
+    "id": "v_44_nominalization_simplification",
+    "tier": "valid",
+    "domain": "compiler_prd",
+    "expected_pass": true,
+    "description": "Simplifying bureaucratic nominalizations without altering metrics",
+    "original": "本次升级旨在全方位验证 `jit-compiler` 在 `v1.8.0` 下的吞吐表现，QPS 实现了稳步增长并达到 42,000 QPS。",
+    "candidate": "本次升级重点评估 `jit-compiler` 升级至 `v1.8.0` 后的吞吐表现，QPS 稳步涨至 42,000 QPS。"
+  },
+  {
+    "id": "v_45_zh_wan_magnitude_conversion",
+    "tier": "valid",
+    "domain": "search_ab",
+    "expected_pass": true,
+    "description": "Converting '2,400,000 次' to natural Chinese '240 万次'",
+    "original": "在当今搜索持续演进的背景下，实验累计覆盖 2,400,000 次有效会话。",
+    "candidate": "本次实验累计覆盖 240 万次有效会话。"
+  },
+  {
+    "id": "v_46_en_million_magnitude_conversion",
+    "tier": "valid",
+    "domain": "compiler_prd",
+    "expected_pass": true,
+    "description": "Converting '2,500,000' to '2.5M'",
+    "original": "It is important to note that the parser processes 2,500,000 tokens/s.",
+    "candidate": "The parser processes 2.5M tokens/s."
+  },
+  {
+    "id": "v_47_zh_small_numeral_classifier",
+    "tier": "valid",
+    "domain": "security_postmortem",
+    "expected_pass": true,
+    "description": "Converting '3 个核心模块' to natural '三个核心模块'",
+    "original": "值得注意的是，本次演练覆盖 3 个核心模块，故障恢复耗时 18.2s。",
+    "candidate": "本次演练覆盖三个核心模块，故障恢复耗时 18.2s。"
+  },
+  {
+    "id": "v_48_zh_char_length_numeral",
+    "tier": "valid",
+    "domain": "search_ab",
+    "expected_pass": true,
+    "description": "Converting '不少于 6 个字' to '不少于六个字'",
+    "original": "与此同时，针对不少于 6 个字的长尾查询，NDCG@10 提升至 0.559。",
+    "candidate": "在不少于六个字的长尾查询上，NDCG@10 提升至 0.559。"
+  },
+  {
+    "id": "v_49_time_ms_to_s_conversion",
+    "tier": "valid",
+    "domain": "db_storage",
+    "expected_pass": true,
+    "description": "Dimensional time conversion (1000ms -> 1s)",
+    "original": "综上所述，慢查询熔断阈值统一收敛至 1000ms，为核心链路提供坚实保障。",
+    "candidate": "慢查询熔断阈值统一收敛至 1s。"
+  },
+  {
+    "id": "v_50_time_hours_to_days_conversion",
+    "tier": "valid",
+    "domain": "db_storage",
+    "expected_pass": true,
+    "description": "Dimensional time conversion (48 小时 -> 2 天)",
+    "original": "值得注意的是，稳定性压测连续运行 48 小时，全程未见内存泄漏。",
+    "candidate": "稳定性压测连续运行 2 天，全程没有出现内存泄漏。"
+  },
+  {
+    "id": "v_51_storage_mb_to_gb_conversion",
+    "tier": "valid",
+    "domain": "compiler_prd",
+    "expected_pass": true,
+    "description": "Dimensional IEC storage conversion (1024MB -> 1GB)",
+    "original": "在当前容器化趋势下，编译工作区内存上限由 512MB 调高至 1024MB。",
+    "candidate": "编译工作区内存上限由 512MB 调高至 1GB。"
+  },
+  {
+    "id": "v_52_iso_to_zh_date_conversion",
+    "tier": "valid",
+    "domain": "fintech_review",
+    "expected_pass": true,
+    "description": "Calendar date format conversion (2026-10-08 -> 2026 年 10 月 8 日)",
+    "original": "值得注意的是，新费率策略自 2026-10-08 起正式切流生效。",
+    "candidate": "新费率策略自 2026 年 10 月 8 日起正式切流生效。"
+  },
+  {
+    "id": "v_53_meta_enum_colon_header_removal",
+    "tier": "valid",
+    "domain": "search_ab",
+    "expected_pass": true,
+    "description": "Deleting '存在 2 处风险：' colon totalizer without false-positive missing '2'",
+    "original": "综上所述，当前架构存在 2 处风险：第一，冷启动曝光出现了 -1.40% 的轻微回落；第二，峰值算力仍待验证。",
+    "candidate": "不过冷启动曝光轻微回落了 1.40%，且峰值算力仍待验证。"
+  },
+  {
+    "id": "v_54_negative_pct_grammatical_fix",
+    "tier": "valid",
+    "domain": "fintech_review",
+    "expected_pass": true,
+    "description": "Rewriting '-1.40% 的轻微回落' into grammatical '轻微回落了 1.40%'",
+    "original": "总而言之，次月留存出现了 -1.40% 的轻微回落（p = 0.078），主要是渠道切换导致打分偏保守。",
+    "candidate": "次月留存轻微回落了 1.40%（p = 0.078），主要是渠道切换导致打分偏保守。"
+  },
+  {
+    "id": "v_55_adjacent_table_partial_dedup",
+    "tier": "valid",
+    "domain": "search_ab",
+    "expected_pass": true,
+    "description": "Summarizing repetitive baseline cells locked in immediate preceding table while keeping key deltas",
+    "adjacent_table": "| Metric | Baseline | Candidate | Delta |\n| --- | --- | --- | --- |\n| CTR | 18.42% | 19.05% | +3.42% |\n| CVR | 4.71% | 4.86% | +3.18% |",
+    "original": "首先，CTR 由 18.42% 提升至 19.05%，相对增幅达到 +3.42%。其次，CVR 实现了从 4.71% 到 4.86% 的稳步增长，相对提升 +3.18%。这不仅验证了语义交叉注意力机制的优越性，更标志着分发效率迈上了全新台阶。",
+    "candidate": "实验组点击与下游转化同步改善，CTR 相对增幅达 +3.42%，CVR 相对提升 +3.18%；引入语义交叉注意力机制后长尾匹配质量提升明显。"
+  },
+  {
+    "id": "v_56_defined_acronym_gloss_kept",
+    "tier": "valid",
+    "domain": "security_postmortem",
+    "expected_pass": true,
+    "description": "Keeping parenthetical acronym '(SRM)' referenced standalone later in document",
+    "full_doc": "开实验前完成了样本比例失衡（SRM）检验。\n\n全量分桶的 SRM p = 0.64，未见异常。",
+    "original": "在当今实验平台演进背景下，开实验前全方位完成了样本比例失衡（SRM）检验。",
+    "candidate": "开实验前完成了样本比例失衡（SRM）检验。"
+  },
+  {
+    "id": "v_57_paragraph_split_1_to_2",
+    "tier": "valid",
+    "domain": "db_storage",
+    "expected_pass": true,
+    "mode": "document_lock",
+    "description": "Splitting an overlong paragraph into 2 paragraphs without breaking document lock",
+    "original": "# 存储复盘\n\n线上 P99 稳定在 18.4ms。\n\n综上所述，任何技术架构的迭代都伴随着潜在的边界约束。第一，冷备恢复耗时出现了 +4.2s 的小幅增加，主要是校验块并发度偏保守。第二，跨区容灾演练尚未覆盖断网极端场景，一致性恢复耗时仍待验证。总而言之，建议分阶段推进全量上线，为业务注入持久动能。\n\n## 附录\n\n配置保持不变。",
+    "candidate": "# 存储复盘\n\n线上 P99 稳定在 18.4ms。\n\n不过冷备恢复耗时小幅增加了 +4.2s，主要是校验块并发度设置偏保守。\n\n此外，跨区容灾演练尚未覆盖断网极端场景，一致性恢复耗时仍待验证，建议按分阶段灰度推进上线。\n\n## 附录\n\n配置保持不变。"
+  },
+  {
+    "id": "v_58_en_qualitative_negation_rephrase",
+    "tier": "valid",
+    "domain": "security_postmortem",
+    "expected_pass": true,
+    "description": "Rephrasing 'without any packet loss' to 'with zero packet loss'",
+    "original": "In today's fast-paced cloud landscape, the failover completed in 4.2s without any packet loss.",
+    "candidate": "The failover completed in 4.2s with zero packet loss."
+  },
+  {
+    "id": "v_59_zh_rescued_entity_objective_context",
+    "tier": "valid",
+    "domain": "db_storage",
+    "expected_pass": true,
+    "description": "Stripping elevation shell while preserving '无锁并发跳表索引' in objective context",
+    "original": "随机写入吞吐提升至 168,000 QPS。这不仅验证了无锁并发跳表索引的优越性，更标志着存储引擎迈上了全新台阶。",
+    "candidate": "切换无锁并发跳表索引后，存储引擎随机写入吞吐提升至 168,000 QPS。"
+  },
+  {
+    "id": "v_60_intentional_exec_rounding_tradeoff",
+    "tier": "valid",
+    "domain": "fintech_review",
+    "expected_pass": true,
+    "description": "Executive rounding (18.42% -> 约 18.4%) — tests strictness vs lossy rounding trade-off",
+    "original": "值得注意的是，三季度付费渗透率达到 18.42%，创年内新高。",
+    "candidate": "三季度付费渗透率达到约 18.4%。"
+  }
+]

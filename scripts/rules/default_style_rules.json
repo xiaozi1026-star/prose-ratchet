@@ -1,0 +1,164 @@
+{
+  "version": "2.1",
+  "sources": [
+    "errata-ai/vale (Existence / Substitution / Occurrence primitives)",
+    "tbhb/vale-ai-tells & Syntaf/vale-llm-slop (English LLM tell lexicon)",
+    "blader/humanizer v3.0 & op7418/Humanizer-zh PR 39 (31-pattern taxonomy)",
+    "textlint-rule-preset-ja/zh-technical-writing (clause & sentence length thresholds)"
+  ],
+  "thresholds": {
+    "zh_max_segment_chars": 135,
+    "zh_max_commas_per_segment": 5,
+    "zh_max_unbroken_sentence_chars": 260
+  },
+  "existence_rules": [
+    {
+      "id": "zh.throat_clearing_backdrop",
+      "severity": "error",
+      "pattern": "在(?:当今|当前)[^，。！？\\n]{2,26}(?:背景下|浪潮中|趋势下|演进下|时代下)",
+      "message": "Delete empty backdrop opener; enter the concrete technical problem or change directly."
+    },
+    {
+      "id": "zh.throat_clearing_evolution",
+      "severity": "warning",
+      "pattern": "随着[^，。！？\\n]{2,20}的(?:不断|持续|飞速|快速)(?:演进|发展|深入|升级|迭代)",
+      "message": "Trim generic 'with the continuous evolution of...' opener unless stating a measured trend."
+    },
+    {
+      "id": "zh.meta_announcement",
+      "severity": "warning",
+      "pattern": "(?:值得注意的是|需要指出的是|不难发现|毋庸置疑|显而易见|众所周知)[，,]?",
+      "message": "Remove meta-commentary filler ('值得注意的是/不难发现'); state the fact directly."
+    },
+    {
+      "id": "zh.false_contrast_not_x_but_y",
+      "severity": "error",
+      "pattern": "(?:并非|不是)(?:简单的|单纯的)[^，。！？\\n]{2,18}[，,]而是(?:一次|一场|一种)?[^。！？\\n]{2,26}(?:蜕变|跃迁|重塑|升华|变革|革命|飞跃)",
+      "message": "Remove inflated 'not merely X, but a profound transformation Y' contrast (§1 Humanizer-zh)."
+    },
+    {
+      "id": "zh.grandstanding_not_only",
+      "severity": "error",
+      "pattern": "(?:这)?不仅(?:验证|体现|彰显|标志|缓解|提升)了[^。！？\\n]{2,32}[，,](?:更|而且|还)(?:进一步)?(?:标志|彰显|赋能|推动|开启|为[^。！？\\n]{2,20}(?:打下|奠定))",
+      "message": "Remove 'not only... but also lays a solid foundation / marks a new era' elevation; keep concrete entities only."
+    },
+    {
+      "id": "zh.puffery_buzzwords",
+      "severity": "error",
+      "pattern": "(?:核心抓手|闭环生态|迈上了?(?:全新)?台阶|注入(?:持久|全新|强劲)?动能|(?:打下|奠定)了?坚实(?:根基|基础)|提供坚实保障|里程碑意义|全方位赋能|实现价值闭环|有机统一|底层逻辑|顶层设计|组合拳)",
+      "message": "Remove corporate/PR puffery phrase with zero informational content."
+    },
+    {
+      "id": "zh.empty_summary_axiom",
+      "severity": "error",
+      "pattern": "(?:综上所述|总而言之|总体而言)[，,]\\s*任何[^。！？\\n]{2,28}都(?:伴随|面临|存在)[^。！？\\n]{2,22}",
+      "message": "Delete truism filler sentence ('In conclusion, any iteration comes with boundaries')."
+    },
+    {
+      "id": "zh.rigid_signpost_chain",
+      "severity": "warning",
+      "pattern": "(?:(?:^|[。！？\\n]\\s*)(?:首先|其次|再次)[，,]|与此同时[，,]|(?:综上所述|总而言之)[，,])",
+      "message": "Replace mechanical signpost transitions ('首先/其次/与此同时/综上所述') with natural clause flow."
+    },
+    {
+      "id": "zh.colon_totalizer_frame",
+      "severity": "error",
+      "pattern": "(?:^|[。！？!?\\n]\\s*)[^，。！？!?\\n：:]{3,30}(?:都有正向收益|均有正向收益|取得显著成效|存在(?:[0-9一二两三四五六七八九]+处|两方面)|有(?:[0-9一二两三四五六七八九]+处|以下)|体现在以下|主要包括|表现如下|分为[0-9一二两三四五六七八九]+方面)[：:]",
+      "message": "Avoid formulaic summary-colon lead-in frames; state concrete findings directly."
+    },
+    {
+      "id": "zh.double_negative_drop",
+      "severity": "error",
+      "pattern": "(?:掉了|下降了?|减少了?|回落了?|下跌了?|下滑了?|缩水了?|降低了?)\\s*-\\d+(?:\\.\\d+)?%?",
+      "message": "Double-negative solecism ('dropped -X%'): write either '回落了 X%' or '变化为 -X%'."
+    },
+    {
+      "id": "zh.casual_slang_verbs",
+      "severity": "error",
+      "pattern": "(?:拉到了|干到了|猛涨到|狂飙到|暴拉到|一把推满)",
+      "message": "Casual slang verb weakens formal analytical register; use precise quantitative verbs."
+    },
+    {
+      "id": "en.participial_puffery_opener",
+      "severity": "error",
+      "flags": "I",
+      "pattern": "(?:^|[.!?]\\s+)(?:Leveraging|Harnessing|Spearheading|Empowering|Unlocking)\\b[^.!?\\n]{5,90}",
+      "message": "Avoid promotional participial openers ('Leveraging...'); lead with concrete subject and action."
+    },
+    {
+      "id": "en.not_only_but_also_elevation",
+      "severity": "warning",
+      "flags": "I",
+      "pattern": "\\bNot\\s+only\\s+(?:does|did|is|can)\\b[^.!?\\n]{5,95}\\bbut\\s+(?:it\\s+)?also\\b",
+      "message": "Simplify formulaic 'Not only does X... but it also Y' elevation into direct statements."
+    },
+    {
+      "id": "en.ai_slop_buzzwords",
+      "severity": "error",
+      "flags": "I",
+      "pattern": "\\b(?:empowers?|empowering|seamless\\s+synergy|synergy|pivotal|testament\\s+to|delve(?:s|d|\\s+into)?|delving|tapestry|paradigm\\s+shift|game-changing|holistic|cutting-edge|unwavering\\s+commitment|intricate\\s+interplay|multifaceted|paramount|fosters?|fostering|underscores?|underscoring|supercharg(?:e|es|ed|ing)|unleash(?:es|ed|ing)?|in\\s+today's\\s+(?:fast-paced|rapidly\\s+evolving))\\b",
+      "message": "Remove overused AI promotional vocabulary (vale-ai-tells / vale-llm-slop)."
+    },
+    {
+      "id": "en.throat_clearing_and_meta",
+      "severity": "warning",
+      "flags": "I",
+      "pattern": "\\b(?:it\\s+is\\s+(?:important|worth)\\s+noting\\s+that|it\\s+should\\s+be\\s+noted\\s+that|moreover,\\s+this\\s+milestone|let\\s+that\\s+sink\\s+in|here's\\s+the\\s+thing)\\b",
+      "message": "Delete meta-commentary or promotional transition filler; state the point directly."
+    }
+  ],
+  "substitution_rules": [
+    {
+      "id": "zh.nominalized_leap",
+      "pattern": "呈现出(?:了)?(?:显著的)?正向跃升",
+      "suggestion": "明显提升 / 显著增长",
+      "message": "Replace stiff nominalization '呈现出显著的正向跃升' with direct verb phrase."
+    },
+    {
+      "id": "zh.nominalized_growth",
+      "pattern": "实现了(从[^，。]+到[^，。]+的)?稳步增长",
+      "suggestion": "稳步涨至 / 稳步提升",
+      "message": "Replace '实现了……的稳步增长' with direct active verb."
+    },
+    {
+      "id": "zh.omnidirectional_verify",
+      "pattern": "旨在(?:全方位|全面|多维度|深层次)验证",
+      "suggestion": "重点验证 / 评估",
+      "message": "Replace inflated '旨在全方位验证' with '重点验证' or '评估'."
+    },
+    {
+      "id": "zh.conduct_action",
+      "pattern": "对([^，。；\\n]{2,12})进行(?:全面|深入|系统)?(测试|排查|重构|分析|评估|校验)",
+      "suggestion": "直接接及物动词",
+      "message": "Simplify dummy verb '对…进行…' into a direct transitive verb where natural."
+    },
+    {
+      "id": "en.verbose_utilize",
+      "flags": "I",
+      "pattern": "\\b(?:utilize|utilizes|utilized|utilizing)\\b",
+      "suggestion": "use / uses / used / using",
+      "message": "Prefer plain 'use' over 'utilize'."
+    },
+    {
+      "id": "en.verbose_facilitate",
+      "flags": "I",
+      "pattern": "\\b(?:facilitate|facilitates|facilitated|facilitating)\\b",
+      "suggestion": "help / enable",
+      "message": "Prefer direct verb ('help / enable') over 'facilitate'."
+    },
+    {
+      "id": "en.in_order_to",
+      "flags": "I",
+      "pattern": "\\bin\\s+order\\s+to\\b",
+      "suggestion": "to",
+      "message": "Prefer 'to' over 'in order to'."
+    },
+    {
+      "id": "en.navigate_bottlenecks",
+      "flags": "I",
+      "pattern": "\\bnavigate\\s+(?:complex\\s+)?(?:bottlenecks|challenges)\\b",
+      "suggestion": "resolve bottlenecks / handle constraints",
+      "message": "Replace metaphorical 'navigate bottlenecks' with concrete engineering action."
+    }
+  ]
+}
